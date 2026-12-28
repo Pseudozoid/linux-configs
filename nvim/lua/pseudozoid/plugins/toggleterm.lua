@@ -13,11 +13,14 @@ return {
                 border = "rounded",
 
                 width = function()
-                    return math.floor(vim.o.columns * 0.7)
+                    return math.floor(vim.o.columns * 0.5)
+                end,
+                height = function()
+                    return math.floor(vim.o.lines * 0.6)
                 end,
 
-                height = function()
-                    return math.floor(vim.o.lines * 0.7)
+                col = function()
+                    return (vim.o.columns - 70) 
                 end,
             },
         },
