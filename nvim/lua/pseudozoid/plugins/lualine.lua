@@ -3,13 +3,11 @@ return {
   dependencies = { "nvim-tree/nvim-web-devicons" },
   config = function()
     local lualine = require("lualine")
-    local lazy_status = require("lazy.status") -- to configure lazy pending updates count
+    local lazy_status = require("lazy.status") 
 
-    -- configure lualine with gruvbox theme
     lualine.setup({
       options = {
-        theme = "gruvbox", -- Set the theme to gruvbox
-        -- You can also try 'gruvbox-material' if you prefer
+        theme = "gruvbox", 
       },
       sections = {
         lualine_x = {
