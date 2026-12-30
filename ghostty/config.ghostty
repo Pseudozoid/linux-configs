@@ -1,0 +1,17 @@
+# ── Theme ─────────────────────────────────────
+theme = Gruvbox Dark
+
+# ── Font ──────────────────────────────────────
+font-family = "JetBrainsMono Nerd Font"
+font-size = 12
+
+# Disable programming ligatures
+font-feature = -calt
+
+# ── Cursor ────────────────────────────────────
+cursor-color = #ebdbb2
+cursor-style = underline
+
+# ── Window ────────────────────────────────────
+background-opacity = 1
+gtk-custom-css = /home/pseudozoid/.config/ghostty/gtk.css

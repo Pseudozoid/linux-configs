@@ -1,0 +1,75 @@
+/* Collapse the tab overview button next to the hamburger menu */
+headerbar box > box > button {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+/* Collapse the icon inside the tab overview button */
+headerbar box > box > button image {
+  -gtk-icon-size: 0px;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Collapse the New Tab / New Split button and all of its inner children */
+headerbar splitbutton,
+headerbar splitbutton * {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  outline: none;
+  font-size: 0;
+  -gtk-icon-size: 0px;
+}
+
+/* Match Kitty's titlebar height */
+headerbar,
+headerbar > windowhandle > box {
+  min-height: 28px;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Pull traffic light buttons left while keeping vertical breathing room */
+headerbar windowcontrols {
+  margin-left: 0px;
+  padding-left: 2px;
+}
+
+/* Add slight vertical breathing room for the traffic light buttons and menu */
+headerbar windowcontrols,
+headerbar menubutton {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+headerbar windowcontrols button,
+headerbar menubutton > button {
+  min-height: 16px;
+  min-width: 16px;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  -gtk-icon-size: 12px;
+}
+
+/* Strip vertical spacing from the center title widget */
+headerbar windowtitle,
+headerbar .title {
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 11px;
+}
