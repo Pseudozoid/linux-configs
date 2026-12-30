@@ -1,13 +1,12 @@
 [{
-    "layer": "top", // Waybar at top layer
-    // "position": "bottom", // Waybar position (top|bottom|left|right)
-    // "width": 1280, // Waybar width
-    "spacing": 2, // Gaps between modules (4px)
-    // Choose the order of the modules
+    "layer": "top",  
+    "height": 32,
+    "spacing": 2, 
+    
     "modules-left": ["clock", "custom/semcounter"],
     "modules-center": ["hyprland/workspaces"],
     "modules-right": ["custom/nowplaying", "custom/todo", "pulseaudio", "network", "battery"],
-    // Modules configuration
+    
     "hyprland/workspaces": {
         "disable-scroll": true,
         "on-click": "activate",
@@ -56,7 +55,6 @@
         "bat": "BAT2"
     },
     "network": {
-        // "interface": "wlp2*", // (Optional) To force the use of this interface
         "format-wifi": "",
         "format-ethernet": " {essid}",
         "tooltip-format": "{essid}\r{gwaddr} ",
@@ -65,7 +63,6 @@
     	"on-click": "~/.local/bin/rofi-wifi-menu.sh"
     },
     "pulseaudio": {
-        // "scroll-step": 1, // %, can be a float
         "format": "{icon}",
         "tooltip-format": "{volume}%",
         "format-bluetooth": "{icon} {volume}%",

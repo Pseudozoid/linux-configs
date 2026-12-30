@@ -1,30 +1,45 @@
 * {
-    /* `otf-font-awesome` is required to be installed for icons */
     font-family: FiraCode, 'Font Awesome 6 Free', 'Font Awesome 6 Brands', 'Noto Sans CJK JP';
     font-size: 13px;
     min-height: 10px;
 }
 
+/* Gruvbox Dark palette */
+@define-color gruvbox0 #282828;
+@define-color gruvbox1 #3c3836;
+@define-color gruvbox2 #504945;
+@define-color gruvbox3 #665c54;
+@define-color gruvbox4 #ebdbb2;
+@define-color gruvbox5 #d5c4a1;
+@define-color gruvbox6 #fbf1c7;
+@define-color gruvbox7 #8ec07c;
+@define-color gruvbox8 #83a598;
+@define-color gruvbox9 #458588;
+@define-color gruvbox10 #b8bb26;
+@define-color gruvbox11 #fb4934;
+@define-color gruvbox12 #fe8019;
+@define-color gruvbox13 #fabd2f;
+@define-color gruvbox14 #b8bb26;
+@define-color gruvbox15 #d3869b;
+
 window#waybar {
-    background-color: #191919;
+    background-color: @gruvbox0;
 }
 
+/* Window and workspaces */
 #window,
 #workspaces {
-    margin: 5px 5px;
-    border: 1px solid #ebdbb2;
+    margin: 2px 5px;
+    /* border: 1px solid @gruvbox3; */
     border-radius: 0px;
-    background-color: #191919;
-    padding: 5px 5px;
+    background-color: @gruvbox0;
+    padding: 2px 5px;
 }
 
 button {
-    /* Use box-shadow instead of border so the text isn't offset */
-    /* Avoid rounded borders under each button name */
     border: none;
 }
 
-/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
 button:hover {
     background: inherit;
 }
@@ -32,53 +47,39 @@ button:hover {
 #workspaces button {
     border-radius: 0;
     background-color: transparent;
-    color: #ebdbb2
-;
+    color: @gruvbox4;
     padding: 4px 20px;
 }
 
 #workspaces button.active {
-    background-color: #ebdbb2
-;
-    color: #191919;
-}
-/*
-#workspaces button:first-child {
-    border-radius: 20px 0 0 20px; // Round only the left side for the first button 
+    background-color: transparent;
+    color: @gruvbox10;
 }
 
-#workspaces button:last-child {
-    border-radius: 0 20px 20px 0; // Round only the right side for the last button 
-}
-
-#workspaces button:not(:first-child):not(:last-child) {
-    border-radius: 0; // Ensure middle buttons have no rounding
-} 
-*/
 #workspaces button:hover {
-    background:rgba(192, 170, 132, 0.1);
+    background: alpha(@gruvbox8, 0.15);
     box-shadow: inherit;
     text-shadow: inherit;
 }
 
 #workspaces button.active:hover {
-    background:rgba(192, 170, 132, 0.1);
-    color: #ebdbb2
-;
+    background: @gruvbox8;
+    color: @gruvbox0;
     box-shadow: inherit;
     text-shadow: inherit;
 }
 
 #workspaces button.urgent {
-    background-color: #ff355b;
+    background-color: @gruvbox11;
 }
 
+/* Tooltips */
 tooltip {
-    background-color: #11111b;
-    color: #ebdbb2
-;
+    background-color: @gruvbox1;
+    color: @gruvbox4;
 }
 
+/* General modules */
 #clock,
 #cpu,
 #memory,
@@ -96,62 +97,59 @@ tooltip {
 #mpd,
 #custom-nowplaying,
 #custom-todo {
-    margin: 8px 5px;
+    margin: 3px 5px;
     background-color: transparent;
-    color: #ebdbb2
-;
+    color: @gruvbox4;
     padding: 0px 4px;
 }
 
-/* If workspaces is the leftmost module, omit left margin */
+/* Workspace margins */
 .modules-left > widget:first-child > #workspaces {
     margin-left: 0;
 }
 
-/* If workspaces is the rightmost module, omit right margin */
 .modules-right > widget:last-child > #workspaces {
     margin-right: 0;
 }
 
+/* Custom semester counter */
 #custom-semcounter {
-    margin: 8px 5px; 
-    color: #98971a;
+    margin: 3px 5px;
+    color: @gruvbox13;
     padding: 0px 0px;
 }
 
+/* Battery */
 #battery {
-    margin: 8px 5px; 
-    background-color: #ebdbb2
-;
-    color: #191919;
+    margin: 3px 5px;
+    background-color: @gruvbox10;
+    color: @gruvbox6;
     border-radius: 18px;
     padding: 0px 10px;
 }
 
-#battery.charging, #battery.plugged {
-    margin: 8px 5px; 
-    background-color: #98971a;
-    color: #191919;
+#battery.charging,
+#battery.plugged {
+    margin: 8px 5px;
+    background-color: @gruvbox14;
+    color: @gruvbox0;
     border-radius: 18px;
     padding: 0px 10px;
 }
 
 @keyframes blink {
     to {
-        background-color: #ffffff;
-        color: #000000;
+        background-color: @gruvbox6;
+        color: @gruvbox0;
     }
 }
 
-/* Using steps() instead of linear as a timing function to limit cpu usage */
 #battery.critical:not(.charging) {
-    margin: 8px 5px; 
-    background-color: #cc241d;
-    color: #191919;
+    margin: 8px 5px;
+    background-color: @gruvbox11;
+    color: @gruvbox6;
     border-radius: 18px;
     padding: 0px 10px;
-    color: #ebdbb2
-;
     animation-name: blink;
     animation-duration: 0.5s;
     animation-timing-function: steps(12);
@@ -159,25 +157,17 @@ tooltip {
     animation-direction: alternate;
 }
 
+/* Focus */
 label:focus {
-    background-color: #000000;
+    background-color: @gruvbox2;
 }
 
-#cpu {
-    background-color: #11111b;
-    color: #000000;
-}
-
-#memory {
-    background-color: #11111b;
-}
-
-#disk {
-    background-color: #11111b;
-}
-
+/* System modules */
+#cpu,
+#memory,
+#disk,
 #backlight {
-    background-color: #11111b;
+    background-color: @gruvbox1;
 }
 
 #network {
@@ -188,79 +178,88 @@ label:focus {
     background-color: transparent;
 }
 
+/* Audio */
 #pulseaudio {
     background-color: transparent;
-    color: #ebdbb2
-;
+    color: @gruvbox4;
 }
 
 #pulseaudio.muted {
     background-color: transparent;
-    color: #2a5c45;
+    color: @gruvbox3;
 }
 
 #pulseaudio-slider slider {
-  all: unset; /* This nukes any inherited GTK styles */
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-  border: none;
+    all: unset;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: none;
 }
 
 #pulseaudio-slider trough {
-  margin-top: -3px;
-  min-width: 90px;
-  min-height: 5px;
-  margin-bottom: -4px;
-  border-radius: 7px;
+    margin-top: -3px;
+    min-width: 90px;
+    min-height: 5px;
+    margin-bottom: -4px;
+    border-radius: 7px;
+    background-color: @gruvbox2;
 }
 
 #pulseaudio-slider highlight {
-  margin-top: -3px;
-  min-width: 90px;
-  min-height: 3px;
-  margin-bottom: -4px;
-  border-radius: 7px;
-  color: #b6e875;
+    margin-top: -3px;
+    min-width: 90px;
+    min-height: 3px;
+    margin-bottom: -4px;
+    border-radius: 7px;
+    background-color: @gruvbox8;
 }
 
+/* Wireplumber */
 #wireplumber {
-    background-color: #fff0f5;
-    color: #000000;
+    background-color: @gruvbox1;
+    color: @gruvbox8;
 }
 
 #wireplumber.muted {
-    background-color: #f53c3c;
+    background-color: @gruvbox11;
+    color: @gruvbox6;
 }
 
+/* Media */
 #custom-media {
-    background-color: #66cc99;
-    color: #ebdbb2
-;
+    background-color: @gruvbox1;
+    color: @gruvbox8;
     min-width: 100px;
 }
 
 #custom-media.custom-spotify {
-    background-color: #66cc99;
+    background-color: @gruvbox1;
+    color: @gruvbox14;
 }
 
 #custom-media.custom-vlc {
-    background-color: #ffa000;
+    background-color: @gruvbox1;
+    color: @gruvbox12;
 }
 
+/* Temperature */
 #temperature {
-    background-color: #f0932b;
+    background-color: @gruvbox1;
+    color: @gruvbox13;
 }
 
 #temperature.critical {
-    background-color: #eb4d4b;
+    background-color: @gruvbox11;
+    color: @gruvbox6;
 }
 
+/* Tray */
 #tray {
-    background-color: #2980b9;
+    background-color: transparent;
 }
 
 #tray > .passive {
@@ -269,46 +268,54 @@ label:focus {
 
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
-    background-color: #eb4d4b;
+    background-color: @gruvbox11;
 }
 
+/* Idle inhibitor */
 #idle_inhibitor {
-    background-color: #2d3436;
+    background-color: @gruvbox1;
+    color: @gruvbox4;
 }
 
 #idle_inhibitor.activated {
-    background-color: #ecf0f1;
-    color: #2d3436;
+    background-color: @gruvbox14;
+    color: @gruvbox0;
 }
 
+/* MPD */
 #mpd {
-    background-color: #66cc99;
-    color: #2a5c45;
+    background-color: @gruvbox1;
+    color: @gruvbox8;
 }
 
 #mpd.disconnected {
-    background-color: #f53c3c;
+    background-color: @gruvbox11;
+    color: @gruvbox6;
 }
 
 #mpd.stopped {
-    background-color: #90b1b1;
+    background-color: @gruvbox2;
+    color: @gruvbox4;
 }
 
 #mpd.paused {
-    background-color: #51a37a;
+    background-color: @gruvbox10;
+    color: @gruvbox6;
 }
 
+/* Language */
 #language {
-    background: #00b093;
-    color: #740864;
+    background: @gruvbox10;
+    color: @gruvbox6;
     padding: 0 5px;
     margin: 0 5px;
     min-width: 16px;
 }
 
+/* Keyboard state */
 #keyboard-state {
-    background: #97e1ad;
-    color: #000000;
+    background: @gruvbox1;
+    color: @gruvbox8;
     padding: 0 0px;
     margin: 0 5px;
     min-width: 16px;
@@ -319,43 +326,45 @@ label:focus {
 }
 
 #keyboard-state > label.locked {
-    background: rgba(0, 0, 0, 0.2);
+    background: alpha(@gruvbox3, 0.5);
 }
 
+/* Scratchpad */
 #scratchpad {
-    background: rgba(0, 0, 0, 0.2);
+    background: alpha(@gruvbox1, 0.8);
 }
 
 #scratchpad.empty {
-	background-color: transparent;
+    background-color: transparent;
 }
 
+/* Privacy */
 #privacy {
     padding: 0;
 }
 
 #privacy-item {
     padding: 0 5px;
-    color: white;
+    color: @gruvbox4;
 }
 
 #privacy-item.screenshare {
-    background-color: #cf5700;
+    background-color: @gruvbox12;
 }
 
 #privacy-item.audio-in {
-    background-color: #1ca000;
+    background-color: @gruvbox14;
+    color: @gruvbox0;
 }
 
 #privacy-item.audio-out {
-    background-color: #0069d4;
+    background-color: @gruvbox10;
+    color: @gruvbox6;
 }
 
+/* Custom now playing */
 #custom-nowplaying {
-    color: #ebdbb2
-;
+    color: @gruvbox8;
     font-family: "FiraCode";
-    padding-top: 3px; 
+    padding-top: 3px;
 }
-
-
