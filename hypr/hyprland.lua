@@ -45,7 +45,7 @@ hl.workspace_rule({ workspace = "10", monitor = "eDP-1",    default = true })
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
-local terminal    = "kitty"
+local terminal    = "/home/pseudozoid/.local/bin/ghostty"
 local fileManager = "nemo"
 
 
@@ -65,13 +65,15 @@ hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 ---- AUTOSTART ----
 -------------------
 hl.on("hyprland.start", function()
+
+    os.execute("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+    
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("waybar")
     hl.exec_cmd("playerctld daemon")
-    hl.exec_cmd("xremap ~/.config/xremap/config.yml")
+    hl.exec_cmd("/home/pseudozoid/.cargo/bin/xremap /home/pseudozoid/.config/xremap/config.yml")
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 end)
 
 
@@ -84,8 +86,8 @@ hl.config({
     },
 
     general = {
-        gaps_in  = 4,
-        gaps_out = 8,
+        gaps_in  = 2,
+        gaps_out = 4,
 
         border_size = 0,
 
@@ -100,7 +102,7 @@ hl.config({
     },
 
     decoration = {
-        rounding = 7,
+        rounding = 0,
 
         blur = {
             enabled = true,
@@ -193,7 +195,7 @@ hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
 hl.bind(mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd("grim -l 0"))
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("rofimoji -a type -s ask"))
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("~/programming/scripts/hyprsunset.sh"))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("/home/pseudozoid/programming/scripts/hyprsunset.sh"))
 
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))

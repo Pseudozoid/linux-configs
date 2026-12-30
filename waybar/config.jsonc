@@ -92,7 +92,7 @@
       "return-type": "json",
       "interval": 5,
       "exec": "/home/pseudozoid/programming/scripts/todo-tooltip.sh",
-      "on-click": "kitty -e nvim /home/pseudozoid/notes/journal/personal/agenda.md"
+      "on-click": "ghostty -e nvim /home/pseudozoid/notes/journal/personal/agenda.md"
     },
     "custom/semcounter": {
       "exec": "/home/pseudozoid/programming/scripts/semcounter.sh",

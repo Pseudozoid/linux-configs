@@ -24,6 +24,7 @@ alias zoid='~/projects/shell/zoid'
 alias ch='nvim ~/.config/hypr'
 alias cw='nvim ~/.config/waybar'
 alias ck='nvim ~/.config/kitty/kitty.conf'
+alias cg='nvim ~/.config/ghostty/config.ghostty'
 alias shutdown='~/programming/scripts/power.sh'
 alias journal='nvim ~/notes/journal'
 
