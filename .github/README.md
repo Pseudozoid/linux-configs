@@ -7,7 +7,7 @@ If you intend to make use of any of these configs, I would suggest tweaking them
 
 - **OS**: Arch Linux (btw)
 - **Window Manager**: [Hyprland](https://github.com/hyprwm/Hyprland)
-- **Terminal**: [kitty](https://sw.kovidgoyal.net/kitty/)
+- **Terminal**: [kitty](https://sw.kovidgoyal.net/kitty/) / [ghostty](https://ghostty.org/)
 - **Shell**: bash
 - **Editor**: Neovim (`LazyVim`)
 - **Launcher**: [Rofi](https://github.com/davatorium/rofi)
